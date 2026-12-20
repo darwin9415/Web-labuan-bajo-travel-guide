@@ -1,9 +1,7 @@
-Pembaruan foto kartu The Bajo Field Guide
+Perbaikan gambar kartu — file yang diubah: data.js
 
-1. Ekstrak seluruh isi ZIP ke akar repositori GitHub Pages (folder yang berisi index.html), lalu izinkan berkas yang sama diperbarui.
-2. Commit/push ke branch atau folder yang digunakan GitHub Pages.
-3. Buka kembali situs setelah Pages selesai membangun. Foto kartu akan terlihat di bagian Local guide / #businesses.
+1. Buka repositori situs, lalu unggah/ganti file data.js di folder akar (folder yang sama dengan index.html).
+2. Simpan perubahan ke branch main.
+3. Tunggu GitHub Pages memuat ulang, lalu refresh halaman; foto kartu menggunakan JPG yang sudah ada di akar repositori.
 
-Isi: 31 foto kartu (8 penginapan, 10 makanan/minuman, 6 transportasi, 7 diving), foto dasar yang sudah dirujuk halaman, perubahan renderer/kartu responsif, dan CSV rujukan foto.
-
-Catatan: LISTING_PHOTO_SOURCES.csv memuat tautan hasil pencarian gambar dan judul hasil yang digunakan untuk pencocokan; hak pakai tiap foto kartu belum diverifikasi. Periksa sumber asli dan izin sebelum menerbitkan ulang, khususnya untuk pemakaian komersial.
+Pemeriksaan: semua 31 jalur yang diperbarui mengarah ke JPG bernama hotel-*, resto-*, car-* atau dive-*; URL live telah diuji mengembalikan image/jpeg.
