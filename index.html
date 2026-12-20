@@ -1,146 +1,112 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#183d34">
-  <meta name="description" content="A considered field guide to Labuan Bajo, Komodo National Park and the islands of Flores — places, stays, food, local transport, diving and trip ideas.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="The Bajo Field Guide — Labuan Bajo & Komodo">
-  <meta property="og:description" content="A field guide to the wild islands, welcoming tables and practical details of Labuan Bajo and Flores.">
-  <meta property="og:image" content="assets/images/padar.jpg">
-  <title>The Bajo Field Guide — Labuan Bajo & Komodo</title>
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script>
-    document.addEventListener("error", (event) => {
-      const image = event.target;
-      if (!(image instanceof HTMLImageElement) || !image.dataset.fallback || image.dataset.fallbackUsed) return;
-      image.dataset.fallbackUsed = "true";
-      image.src = image.dataset.fallback;
-    }, true);
-  </script>
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bajo Travel Guide | Explore Labuan Bajo & Komodo</title>
+<meta name="description" content="A practical travel guide to Labuan Bajo and Komodo: islands, trip planning, stays, dining, transport and responsible travel.">
+<meta name="theme-color" content="#102c35">
+<meta property="og:title" content="Bajo Travel Guide — Labuan Bajo & Komodo">
+<meta property="og:description" content="Plan your time in Labuan Bajo with destination guides, practical travel information and local discovery.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#142d32;--deep:#102c35;--sea:#176b70;--aqua:#b8d9d0;--sand:#f3eee5;--paper:#fbfaf7;--muted:#667779;--line:#dce4df;--gold:#c69b5b;--white:#fff;--radius:20px;--shadow:0 18px 50px rgba(16,44,53,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 'DM Sans',sans-serif}a{color:inherit}button,input,select{font:inherit}img{max-width:100%;display:block}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,90%);margin:auto}.topline{background:var(--deep);color:#dce9e4;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px 15px}
+header{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,45,50,.08)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;letter-spacing:.04em}.brandmark{width:38px;height:38px;border-radius:50%;background:var(--deep);color:var(--aqua);display:grid;place-items:center;font-size:19px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;font-weight:600}.navlinks{display:flex;align-items:center;gap:25px}.navlinks a{text-decoration:none;color:#41585a;font-size:13px;font-weight:600}.navlinks a:hover{color:var(--sea)}.navactions{display:flex;gap:9px;align-items:center}.lang,.menu{border:1px solid var(--line);background:white;border-radius:50px;padding:9px 13px;color:var(--ink);cursor:pointer}.menu{display:none}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;border:0;border-radius:999px;padding:13px 20px;background:var(--gold);color:#172e31;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn.dark{background:var(--deep);color:white}.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.55);color:white}
+.hero{min-height:690px;display:flex;align-items:center;color:white;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(7,29,35,.82),rgba(7,29,35,.28)),url('assets/img/padar.jpg') center 48%/cover}.hero:after{content:"";position:absolute;inset:auto 0 0;height:170px;background:linear-gradient(transparent,var(--paper));pointer-events:none}.hero-content{position:relative;z-index:1;padding:90px 0 135px;max-width:720px}.eyebrow{font-size:11px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font:700 clamp(46px,7vw,84px)/1.04 'Playfair Display',serif;letter-spacing:-.035em;margin:20px 0}.hero p{font-size:17px;max-width:580px;color:#e2ece9;margin:0 0 30px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{font-size:12px;color:#d5e2df;margin-top:22px}
+.truststrip{position:relative;z-index:2;margin-top:-60px}.trustgrid{background:white;border-radius:18px;box-shadow:var(--shadow);padding:25px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.trustitem{display:flex;gap:12px;align-items:center}.trustitem b{display:block;font-size:13px}.trustitem span{display:block;color:var(--muted);font-size:11px}.trusticon{font-size:22px}
+section{padding:92px 0}.sectionhead{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:34px}.kicker{color:var(--sea);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.sectionhead h2,.intro h2{font:700 clamp(30px,4vw,48px)/1.13 'Playfair Display',serif;margin:10px 0;color:var(--deep)}.sectionhead p{max-width:470px;color:var(--muted);margin:0}.destgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.dest{position:relative;overflow:hidden;border-radius:var(--radius);min-height:260px;color:white;background:#31575a;grid-column:span 4}.dest:nth-child(1),.dest:nth-child(2){grid-column:span 6;min-height:340px}.dest img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;transition:transform .6s}.dest:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,28,32,.82),transparent 68%)}.dest:hover img{transform:scale(1.045)}.destcopy{position:absolute;z-index:1;bottom:22px;left:24px;right:22px}.destcopy small{color:#e3c28c;text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:700}.destcopy h3{font:600 25px 'Playfair Display';margin:5px 0}.destcopy p{font-size:12px;color:#e0e9e6;margin:0;max-width:380px}
+.soft{background:var(--sand)}.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.splitimg{height:480px;border-radius:var(--radius);overflow:hidden;position:relative}.splitimg img{width:100%;height:100%;object-fit:cover}.splitimg .stamp{position:absolute;bottom:20px;left:20px;background:var(--paper);padding:13px 17px;border-radius:12px;font-size:12px;font-weight:700}.intro p{color:var(--muted)}.checks{list-style:none;padding:0;margin:25px 0}.checks li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.checks li:before{content:"✓";color:var(--sea);font-weight:700;margin-right:12px}
+.tripgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.trip{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;display:flex;flex-direction:column;min-height:310px}.trip .num{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.18em}.trip h3{font:600 23px 'Playfair Display';margin:12px 0 5px}.trip p{color:var(--muted);font-size:13px}.trip ul{padding-left:18px;color:#526568;font-size:12px;margin:8px 0 20px}.trip .btn{margin-top:auto;align-self:flex-start}
+.guidegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.guide{padding:23px;background:white;border:1px solid var(--line);border-radius:16px}.guide .ico{font-size:25px}.guide h3{font:600 19px 'Playfair Display';margin:10px 0 5px}.guide p{font-size:13px;color:var(--muted);margin:0}
+.callout{background:var(--deep);color:white;border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:25px}.callout h2{font:600 clamp(27px,4vw,42px)/1.15 'Playfair Display';margin:8px 0}.callout p{color:#c9d9d5;max-width:570px;font-size:13px;margin:0}
+.faq{max-width:850px}.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{font-weight:700;cursor:pointer}.faq details p{color:var(--muted);font-size:13px}
+footer{background:#0c252d;color:#d0dfdc;padding:55px 0 25px}.footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px}.footbrand{font:600 24px 'Playfair Display';color:white}.footgrid p,.footgrid a{font-size:12px;color:#aebfbb}.footgrid a{display:block;text-decoration:none;margin:8px 0}.footgrid a:hover{color:var(--gold)}.footbottom{border-top:1px solid #28434a;margin-top:35px;padding-top:18px;font-size:11px;color:#92a8a4;display:flex;justify-content:space-between;gap:15px}
+.disclaimer{font-size:11px;color:var(--muted);margin-top:25px;max-width:900px}.modal{border:0;border-radius:20px;padding:0;width:min(520px,92vw);box-shadow:var(--shadow)}.modal::backdrop{background:rgba(6,25,30,.7)}.modalinner{padding:28px}.modal h3{font:600 25px 'Playfair Display';margin:0}.modal p{color:var(--muted);font-size:13px}.modal label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}.modalactions{display:flex;gap:10px;margin-top:17px}.mobilebar{display:none}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:20px 5%;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.navactions .btn{display:none}.hero{min-height:630px}.trustgrid{grid-template-columns:repeat(2,1fr)}.split{gap:30px}.dest:nth-child(n){grid-column:span 6}.tripgrid{grid-template-columns:1fr 1fr}.guidegrid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.wrap{width:88%}.nav{height:68px}.navlinks{top:68px}.brand{font-size:13px}.brandmark{width:34px;height:34px}.hero{min-height:620px;background-position:58% center}.hero-content{padding:75px 0 125px}.hero p{font-size:15px}.trustgrid{padding:19px;gap:16px}.trustitem span{font-size:10px}.trustitem b{font-size:11px}section{padding:68px 0}.sectionhead{display:block}.sectionhead p{margin-top:12px}.dest:nth-child(n){grid-column:span 12;min-height:245px}.dest:nth-child(1),.dest:nth-child(2){min-height:290px}.split{grid-template-columns:1fr}.splitimg{height:330px;order:2}.tripgrid,.guidegrid{grid-template-columns:1fr}.callout{padding:30px 24px;display:block}.callout .btn{margin-top:22px}.footgrid{grid-template-columns:1fr 1fr;gap:25px}.footgrid>div:first-child{grid-column:span 2}.footbottom{display:block}.mobilebar{display:block;position:fixed;bottom:12px;left:4%;right:4%;z-index:25}.mobilebar a{display:block;text-align:center;box-shadow:0 8px 30px #102c3560}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="The Bajo Field Guide, home">
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <span class="brand-text"><strong>The Bajo</strong><small>Field Guide · Flores, Indonesia</small></span>
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#places">Places</a>
-      <a href="#trips">Trip ideas</a>
-      <a href="#businesses">Local guide</a>
-      <a href="#before-you-go">Before you go</a>
-      <a class="nav-cta" href="#trips">Plan a few days <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
+<div class="topline">LABUAN BAJO · FLORES · INDONESIA &nbsp; / &nbsp; A LOCAL-FOCUSED TRAVEL COMPANION</div>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="brandmark">⌁</span><span>BAJO TRAVEL GUIDE<small>DISCOVER WITH CONTEXT</small></span></a>
+<nav class="navlinks" id="navlinks"><a href="#destinations">Destinations</a><a href="#trips">Trip ideas</a><a href="#planning">Travel planning</a><a href="#directory">Local directory</a><a href="#about">About</a></nav>
+<div class="navactions"><a class="btn dark" href="#contact">Plan your visit ↗</a><button class="menu" id="menu" aria-expanded="false" aria-label="Open menu">☰</button></div>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-content"><div class="eyebrow">The gateway to Komodo National Park</div><h1>Find your own<br>way to the wild.</h1><p>Explore the islands, landscapes and local life around Labuan Bajo. Get the practical details you need to plan a more thoughtful journey through Flores.</p><div class="hero-actions"><a class="btn" href="#destinations">Explore destinations ↗</a><a class="btn ghost" href="#trips">Browse trip ideas</a></div><div class="hero-note">Independent travel information · Always confirm current details with official providers.</div></div></section>
+<div class="wrap truststrip"><div class="trustgrid">
+<div class="trustitem"><span class="trusticon">⌖</span><div><b>Destination-led</b><span>Explore beyond the highlights</span></div></div>
+<div class="trustitem"><span class="trusticon">◷</span><div><b>Practical guidance</b><span>Plan with useful context</span></div></div>
+<div class="trustitem"><span class="trusticon">♧</span><div><b>Respect local places</b><span>Travel responsibly</span></div></div>
+<div class="trustitem"><span class="trusticon">↗</span><div><b>Direct enquiries</b><span>Ask before making plans</span></div></div>
+</div></div>
+<section id="destinations"><div class="wrap"><div class="sectionhead"><div><div class="kicker">Explore the region</div><h2>Places that stay with you.</h2></div><p>From island viewpoints and coral-rich waters to highland villages, the wider Flores region rewards a little time and curiosity.</p></div>
+<div class="destgrid">
+<a class="dest" href="#planning"><img src="assets/img/padar.jpg" alt="View across the bays of Padar Island" loading="lazy"><div class="destcopy"><small>Komodo National Park</small><h3>Padar Island</h3><p>Panoramic ridgelines and a steep, exposed walk. Start early and bring water.</p></div></a>
+<a class="dest" href="#planning"><img src="assets/img/komodo.jpg" alt="Komodo dragon in its natural habitat" loading="lazy"><div class="destcopy"><small>Wildlife encounter</small><h3>Komodo Island</h3><p>See the world's largest lizard with an authorised park ranger.</p></div></a>
+<a class="dest" href="#planning"><img src="assets/img/pink-beach.jpg" alt="Pink Beach in Komodo National Park" loading="lazy"><div class="destcopy"><small>Coast & coral</small><h3>Pink Beach</h3><p>Distinctive shoreline and reef areas. Follow local marine guidance.</p></div></a>
+<a class="dest" href="#planning"><img src="assets/img/kelor.jpg" alt="Kelor Island near Labuan Bajo" loading="lazy"><div class="destcopy"><small>Near Labuan Bajo</small><h3>Kelor Island</h3><p>A small island stop with a short uphill viewpoint and clear water.</p></div></a>
+<a class="dest" href="#planning"><img src="assets/img/batu-cermin.jpg" alt="Batu Cermin cave" loading="lazy"><div class="destcopy"><small>On the mainland</small><h3>Batu Cermin Cave</h3><p>A limestone cave experience close to town. Check access and guide arrangements.</p></div></a>
+<a class="dest" href="#planning"><img src="assets/img/wae-rebo.jpg" alt="Traditional houses in Wae Rebo village" loading="lazy"><div class="destcopy"><small>Flores highlands</small><h3>Wae Rebo</h3><p>A mountain village visit that calls for extra travel time and cultural respect.</p></div></a>
+<a class="dest" href="#planning"><img src="assets/img/bukit-sylvia.jpg" alt="Sunset view from Sylvia Hill" loading="lazy"><div class="destcopy"><small>Labuan Bajo</small><h3>Sylvia Hill</h3><p>A nearby hill viewpoint, especially atmospheric around sunset.</p></div></a>
+</div></div></section>
+<section class="soft" id="about"><div class="wrap split"><div class="splitimg"><img src="assets/img/komodo.jpg" alt="Komodo dragon in Komodo National Park" loading="lazy"><div class="stamp">A field guide to Labuan Bajo & Flores</div></div><div class="intro"><div class="kicker">Know before you go</div><h2>More than a destination. A place with a story.</h2><p>Labuan Bajo is the coastal gateway to Komodo National Park and a starting point for discovering western Flores. The region brings together remarkable marine habitats, island communities and distinctive highland cultures.</p><p>This guide helps visitors discover places and prepare for their journey. It is an independent information resource, not the official park authority or a guarantee of services, prices or availability.</p><ul class="checks"><li>Understand travel time and trip conditions before booking.</li><li>Choose qualified local operators and follow ranger instructions.</li><li>Respect village customs, wildlife and fragile marine environments.</li></ul><a class="btn dark" href="#planning">Read the travel essentials ↗</a></div></div></section>
+<section id="trips"><div class="wrap"><div class="sectionhead"><div><div class="kicker">Make the most of your time</div><h2>Trip ideas, thoughtfully planned.</h2></div><p>These are sample planning concepts, not confirmed departures or fixed-price packages. Routes depend on weather, sea conditions, park rules and operator schedules.</p></div>
+<div class="tripgrid">
+<article class="trip"><span class="num">01 / AT SEA</span><h3>Komodo highlights</h3><p>A full-day boat outing for travellers who want to experience several signature park locations.</p><ul><li>Possible stops: Padar, Komodo, Pink Beach</li><li>Boat, meals and park fees vary by operator</li><li>Early start; conditions can change</li></ul><a class="btn dark enquire" data-trip="Komodo highlights day trip" href="#contact">Ask about this trip ↗</a></article>
+<article class="trip"><span class="num">02 / SLOW TRAVEL</span><h3>Labuan Bajo & nearby</h3><p>A flexible day on the mainland, combining local viewpoints and cultural or nature stops.</p><ul><li>Sylvia Hill and Batu Cermin</li><li>Private vehicle or local transport</li><li>Best adapted to your pace</li></ul><a class="btn dark enquire" data-trip="Labuan Bajo and nearby day trip" href="#contact">Ask about this trip ↗</a></article>
+<article class="trip"><span class="num">03 / FLORES HIGHLANDS</span><h3>Wae Rebo journey</h3><p>A longer inland experience for visitors interested in Flores landscapes and village culture.</p><ul><li>Allow substantial road travel time</li><li>Hike to the village with local guidance</li><li>Observe community protocols</li></ul><a class="btn dark enquire" data-trip="Wae Rebo journey" href="#contact">Ask about this trip ↗</a></article>
+</div></div></section>
+<section class="soft" id="planning"><div class="wrap"><div class="sectionhead"><div><div class="kicker">Travel with confidence</div><h2>The essentials before departure.</h2></div><p>Conditions and requirements can change. Use these notes as a starting point and reconfirm details close to your travel date.</p></div>
+<div class="guidegrid">
+<div class="guide"><div class="ico">✈️</div><h3>Getting to Labuan Bajo</h3><p>Fly to Komodo Airport (LBJ). Flight routes and schedules vary by season and airline; check directly with carriers. Arrange your onward transfer before arrival when possible.</p></div>
+<div class="guide"><div class="ico">🛥️</div><h3>Boat trips & sea conditions</h3><p>Routes, sailing times and stops depend on vessel type, weather and sea conditions. Ask about life jackets, safety briefing, inclusions and contingency plans.</p></div>
+<div class="guide"><div class="ico">🎟️</div><h3>Park access & fees</h3><p>Entry rules, permits and fees may change. Confirm current requirements with the official Komodo National Park authority or your licensed tour operator.</p></div>
+<div class="guide"><div class="ico">🌤️</div><h3>Weather & packing</h3><p>Bring sun protection, refillable water, comfortable walking shoes, a light rain layer and any personal medication. Check the forecast before boat departures.</p></div>
+<div class="guide"><div class="ico">🦎</div><h3>Wildlife safety</h3><p>Never approach, feed or attempt to touch wildlife. Stay with your authorised ranger or guide and follow every instruction, especially around Komodo dragons.</p></div>
+<div class="guide"><div class="ico">🌊</div><h3>Responsible marine travel</h3><p>Do not stand on coral, collect shells or leave waste. Use reef-safe practices where possible and respect marine life, currents and protected areas.</p></div>
+</div>
+<p class="disclaimer">Important: this guide is general information, not legal, medical or safety advice. Check official notices, park regulations, weather and operator credentials before travel. No itinerary or activity is guaranteed.</p></div></section>
+<section id="directory"><div class="wrap"><div class="sectionhead"><div><div class="kicker">Discover local services</div><h2>Find your way around town.</h2></div><p>Use the existing directory as a discovery starting point. Business details, ratings, opening hours and availability should be checked directly before visiting.</p></div>
+<div class="guidegrid">
+<div class="guide"><div class="ico">🛏️</div><h3>Places to stay</h3><p>Explore hotels and resorts around the harbour, town centre and Waecicu area. Compare location, transfer needs and cancellation terms.</p><a href="#contact">Ask for stay-planning help →</a></div>
+<div class="guide"><div class="ico">🍽️</div><h3>Food & dining</h3><p>Labuan Bajo offers Indonesian food, seafood and international dining. Confirm current opening hours and dietary options with each venue.</p><a href="#contact">Ask for local suggestions →</a></div>
+<div class="guide"><div class="ico">🚐</div><h3>Transport</h3><p>Plan airport transfers, local rides and port access. Agree on the fare and destination before starting a private transfer.</p><a href="#contact">Ask about transport →</a></div>
+<div class="guide"><div class="ico">🤿</div><h3>Diving & snorkelling</h3><p>Currents in parts of Komodo can be strong. Choose a reputable operator, disclose experience and check equipment and safety procedures.</p><a href="#contact">Ask about sea activities →</a></div>
+<div class="guide"><div class="ico">🧭</div><h3>Local experiences</h3><p>Consider mainland viewpoints, caves and cultural visits with respectful local guidance and realistic travel times.</p><a href="#contact">Plan a local day →</a></div>
+<div class="guide"><div class="ico">📍</div><h3>Need help planning?</h3><p>Tell us your dates, group size and interests. We can help direct your enquiry to the right next step.</p><a href="#contact">Send an enquiry →</a></div>
+</div></div></section>
+<section class="wrap" id="contact"><div class="callout"><div><div class="eyebrow">Start a conversation</div><h2>Your Labuan Bajo journey<br>starts with a good plan.</h2><p>Share your travel dates, number of guests and what you would like to experience. An enquiry is not a confirmed booking; availability, final price and service details must be agreed directly.</p></div><a class="btn" id="waLink" href="https://wa.me/6285337591753" target="_blank" rel="noopener">Contact via WhatsApp ↗</a></div></section>
+<section class="soft"><div class="wrap faq"><div class="kicker">Helpful answers</div><h2 class="sectionhead" style="margin:8px 0 20px;font:700 38px 'Playfair Display'">Frequently asked questions</h2>
+<details><summary>Is this the official Komodo National Park website?</summary><p>No. Bajo Travel Guide is an independent travel information resource. For official park rules, permits and current fees, consult the relevant park authority or your licensed operator.</p></details>
+<details><summary>Are the trips listed guaranteed departures?</summary><p>No. The trip ideas are examples to help with planning. Actual route, departure, vessel, inclusions and availability must be confirmed with the provider.</p></details>
+<details><summary>Are prices shown on this website?</summary><p>No fixed prices are published here because prices and inclusions vary by season, operator, boat type and park requirements. Request a written quotation before paying.</p></details>
+<details><summary>What should I check before paying a tour operator?</summary><p>Confirm the business identity, itinerary, total price, inclusions and exclusions, payment recipient, cancellation terms, safety equipment and what happens if weather disrupts the trip. Keep your written confirmation.</p></details>
+<details><summary>Can I visit Komodo dragons without a guide?</summary><p>Visitors must follow current park rules and ranger guidance. Do not approach dragons independently; arrange the visit through the park's authorised procedures.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="footgrid">
+<div><div class="footbrand">BAJO TRAVEL GUIDE</div><p>A considered travel companion to Labuan Bajo, Komodo National Park and western Flores. Discover the region with curiosity and respect.</p></div>
+<div><b>Explore</b><a href="#destinations">Destinations</a><a href="#trips">Trip ideas</a><a href="#planning">Travel planning</a><a href="#directory">Local directory</a></div>
+<div><b>Get in touch</b><a href="#contact">WhatsApp enquiry</a><a href="mailto:komodoseasontriplabuanbajo@gmail.com">Email contact</a><a href="#about">About this guide</a></div>
+</div><div class="footbottom"><span>© <span id="year"></span> Bajo Travel Guide. All rights reserved.</span><span>Independent information · Verify details before travel.</span></div></div></footer>
+<div class="mobilebar"><a class="btn" href="#contact">Plan your visit via WhatsApp ↗</a></div>
+<dialog class="modal" id="enquiry"><div class="modalinner"><h3>Send a travel enquiry</h3><p>Complete a few details. WhatsApp will open with a message for you to review before sending.</p><form id="enquiryForm"><label for="guest">Your name</label><input id="guest" required maxlength="70" placeholder="Name"><label for="traveldate">Travel date (optional)</label><input id="traveldate" type="date"><label for="party">Number of guests</label><input id="party" type="number" min="1" max="50" value="2"><label for="interest">What are you interested in?</label><textarea id="interest" rows="3" placeholder="Trip idea, dates, questions…"></textarea><div class="modalactions"><button class="btn dark" type="submit">Continue to WhatsApp ↗</button><button class="lang" type="button" id="closeModal">Close</button></div></form></div></dialog>
+<script>
+const WA='6285337591753';let selected='Labuan Bajo travel enquiry';
+const $=s=>document.querySelector(s);
+$('#year').textContent=new Date().getFullYear();
+$('#menu').addEventListener('click',()=>{const n=$('#navlinks').classList.toggle('open');$('#menu').setAttribute('aria-expanded',n)});
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>$('#navlinks').classList.remove('open')));
+document.querySelectorAll('.enquire').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();selected=a.dataset.trip;$('#interest').value=selected;$('#enquiry').showModal()}));
+$('#waLink').addEventListener('click',e=>{e.preventDefault();selected='General Labuan Bajo travel enquiry';$('#interest').value='';$('#enquiry').showModal()});
+$('#closeModal').addEventListener('click',()=>$('#enquiry').close());
+$('#enquiryForm').addEventListener('submit',e=>{e.preventDefault();const msg=`Hello, I would like to make a travel enquiry.\\nName: ${$('#guest').value.trim()}\\nTravel date: ${$('#traveldate').value||'Not decided'}\\nGuests: ${$('#party').value}\\nInterest: ${$('#interest').value.trim()||selected}\\n\\nPlease share details, availability and a written quotation.`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener');$('#enquiry').close()});
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/images/padar.jpg" data-fallback="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Pulau_Padar_1.jpg/1280px-Pulau_Padar_1.jpg" alt="The folded green ridges and three bays of Padar Island in Komodo National Park" fetchpriority="high" width="1280" height="853">
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-content page-wrap">
-        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> East Nusa Tenggara · Indonesia</p>
-        <h1 id="hero-title">Where the islands<br>meet the open sea.</h1>
-        <p class="hero-copy">A thoughtful guide to Labuan Bajo, Komodo National Park and the quieter corners of Flores.</p>
-        <div class="hero-actions">
-          <a class="button button-light" href="#places">Explore the islands <span aria-hidden="true">↓</span></a>
-          <a class="button button-outline-light" href="#trips">Find your rhythm</a>
-        </div>
-      </div>
-      <div class="hero-caption"><a href="https://commons.wikimedia.org/wiki/File:Pulau_Padar_1.jpg" target="_blank" rel="noreferrer">Padar Island · photograph by YUS JULIADI · CC BY-SA 4.0</a></div>
-      <div class="hero-index" aria-hidden="true"><span>08° 39′ S</span><i></i><span>119° 34′ E</span></div>
-    </section>
-
-    <section class="intro-strip page-wrap" aria-label="Guide overview">
-      <p class="intro-lead">Somewhere between the last harbour light and the first island ridge, the pace changes.</p>
-      <div class="intro-meta"><span>THE KOMODO ISLANDS</span><span>·</span><span>A FIELD GUIDE, NOT A BOOKING SITE</span></div>
-    </section>
-
-    <section class="section destinations-section" id="places" aria-labelledby="places-title">
-      <div class="page-wrap">
-        <div class="section-heading section-heading-split">
-          <div><p class="eyebrow">01 / Find your bearings</p><h2 id="places-title">Places worth<br class="desktop-only"> the boat ride.</h2></div>
-          <p class="section-deck">Seven different ways to read this corner of Indonesia: from a ridge above the sea to a village high in Flores’s cloud forest.</p>
-        </div>
-        <div class="destination-grid" id="destination-grid" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="journey-band" aria-label="The island experience">
-      <div class="journey-image-wrap">
-        <img src="assets/images/labuan-bajo-sunset.jpg" data-fallback="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Labuan_Bajo_Harbor%2C_Flores%2C_Indonesia%2C_at_sunset%2C_20250827_1743_3920.jpg/1280px-Labuan_Bajo_Harbor%2C_Flores%2C_Indonesia%2C_at_sunset%2C_20250827_1743_3920.jpg" alt="Boats anchored in Labuan Bajo harbour beneath a late-evening sky" loading="lazy" width="1280" height="855">
-        <span class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Labuan_Bajo_Harbor,_Flores,_Indonesia,_at_sunset,_20250827_1743_3920.jpg" target="_blank" rel="noreferrer">Photo: Jakub Hałun · CC BY 4.0</a></span>
-      </div>
-      <div class="journey-copy">
-        <p class="eyebrow eyebrow-light">A town at the water’s edge</p>
-        <h2>Start with the<br><em>harbour.</em></h2>
-        <p>Labuan Bajo is more than a launch point. Watch the phinisi boats come home, find a table for something from the sea, and leave room in the day for the light to change.</p>
-        <a class="text-link text-link-light" href="#businesses" data-filter-link="restaurant">Find a table in town <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <section class="section trips-section" id="trips" aria-labelledby="trips-title">
-      <div class="page-wrap">
-        <div class="section-heading section-heading-split">
-          <div><p class="eyebrow">02 / Choose your pace</p><h2 id="trips-title">Good trips leave<br class="desktop-only"> room to wander.</h2></div>
-          <p class="section-deck">Three starting points, not fixed itineraries. Let the sea, park rules and local crew decide the final route.</p>
-        </div>
-        <div class="trip-grid" id="trip-grid"></div>
-        <p class="fine-note"><span aria-hidden="true">✳</span> These are sample trip shapes, not bookable tours. Route, park access, marine conditions and fees can change; confirm with your operator and local authorities.</p>
-      </div>
-    </section>
-
-    <section class="directory-section section" id="businesses" aria-labelledby="directory-title">
-      <div class="page-wrap">
-        <div class="section-heading section-heading-split">
-          <div><p class="eyebrow">03 / Make a local connection</p><h2 id="directory-title">A useful little<br class="desktop-only"> directory.</h2></div>
-          <p class="section-deck">Places to stay, eat, get around and get beneath the surface. Use this as a shortlist, then check current details directly.</p>
-        </div>
-        <div class="directory-photo-grid" id="directory-photo-grid" aria-label="Photo guide to local categories"></div>
-        <div class="directory-tools">
-          <div class="filter-list" id="category-filters" role="group" aria-label="Filter directory by category"></div>
-          <label class="search-field"><span class="sr-only">Search places and services</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="directory-search" type="search" placeholder="Search the guide" autocomplete="off"></label>
-        </div>
-        <p class="result-line" id="result-line" aria-live="polite"></p>
-        <div class="listing-grid" id="listing-grid"></div>
-        <p class="disclaimer">Listings are compiled from public travel and operator sources. Inclusion is not an endorsement; services, opening hours and availability may change. Confirm before you travel.</p>
-      </div>
-    </section>
-
-    <section class="section practical-section" id="before-you-go" aria-labelledby="practical-title">
-      <div class="page-wrap practical-layout">
-        <div class="practical-intro"><p class="eyebrow">04 / A few things to know</p><h2 id="practical-title">The details make<br>the difference.</h2><p class="section-deck">A little preparation gives the islands more room to surprise you.</p><a class="text-link" href="#trips">Back to trip ideas <span aria-hidden="true">↑</span></a></div>
-        <div class="practical-list" id="practical-list"></div>
-      </div>
-    </section>
-
-    <section class="closing-note" aria-label="Travel thoughtfully">
-      <div class="closing-mark" aria-hidden="true">B</div>
-      <p>Go gently.<br><em>Leave the islands better than you found them.</em></p>
-      <a class="button button-dark" href="#top">Back to the beginning <span aria-hidden="true">↑</span></a>
-    </section>
-
-    <section class="credits-section" id="photo-credits" aria-labelledby="credits-title">
-      <div class="page-wrap credits-wrap">
-        <div><p class="eyebrow">Image notes</p><h2 id="credits-title">Made possible by generous photographers.</h2><p>Destination and category photography is credited below. Each directory card now has a photo matched to its listing name; the image-search references are in LISTING_PHOTO_SOURCES.csv. Check original sources and reuse permissions before republishing, especially for commercial use.</p></div>
-        <div class="credit-list" id="credit-list"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="page-wrap footer-inner">
-      <a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-text"><strong>The Bajo</strong><small>Field Guide · Flores, Indonesia</small></span></a>
-      <p>An independent travel guide to Labuan Bajo and the Komodo islands. Made for curious travellers; always check the latest local information.</p>
-      <div class="footer-links"><a href="#places">Places</a><a href="#trips">Trip ideas</a><a href="#businesses">Local guide</a><a href="#photo-credits">Photo credits</a><a href="IMAGE_CREDITS.csv" download>Credit data (CSV)</a><a href="LISTING_PHOTO_SOURCES.csv" download>Listing photo sources (CSV)</a></div>
-      <small class="footer-bottom">© <span id="current-year"></span> The Bajo Field Guide · Informational guide, not a tour operator.</small>
-    </div>
-  </footer>
-</body>
-</html>
+</script>
+</body></html>
