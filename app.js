@@ -47,9 +47,10 @@
     resultLine.textContent = `${filtered.length} ${filtered.length === 1 ? "place" : "places"}${query ? ` matching “${searchInput.value.trim()}”` : " in this guide"}`;
     listingGrid.innerHTML = filtered.length ? filtered.map((item) => {
       const category = data.categories.find((entry) => entry.id === item.category);
-      return `<article class="listing-card"><div class="listing-card-top"><span class="listing-type">${safe(category?.label || "Guide")}</span><span class="listing-mark" aria-hidden="true">↗</span></div>
+      return `<article class="listing-card"><div class="listing-photo-wrap"><img class="listing-photo" src="${safe(item.image)}" alt="${safe(item.imageAlt || item.name)}" loading="lazy" decoding="async" width="1200" height="800"><a class="listing-photo-source" href="${safe(item.imageSearch)}" target="_blank" rel="noopener noreferrer" aria-label="Review image-search match for ${safe(item.name)}">Photo match ↗</a></div>
+        <div class="listing-card-content"><div class="listing-card-top"><span class="listing-type">${safe(category?.label || "Guide")}</span><span class="listing-mark" aria-hidden="true">↗</span></div>
         <h3>${safe(item.name)}</h3><p class="listing-area">${safe(item.area)}</p><p class="listing-desc">${safe(item.description)}</p>
-        <a class="text-link listing-map" href="${safe(mapsUrl(item))}" target="_blank" rel="noopener noreferrer">Find on map <span aria-hidden="true">↗</span></a></article>`;
+        <a class="text-link listing-map" href="${safe(mapsUrl(item))}" target="_blank" rel="noopener noreferrer">Find on map <span aria-hidden="true">↗</span></a></div></article>`;
     }).join("") : `<div class="empty-state"><p class="eyebrow">No match yet</p><p>Try a different name, neighbourhood or category.</p></div>`;
   };
   filtersRoot.addEventListener("click", (event) => {

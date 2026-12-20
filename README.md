@@ -26,7 +26,9 @@ Lalu buka `http://localhost:8000`.
 - `styles.css` — tata letak editorial responsif
 - `data.js` / `app.js` — destinasi, ide perjalanan, foto kategori, direktori, pencarian, dan filter
 - `assets/images/` — foto lokal destinasi dan suasana kategori
+- `assets/img/{hotel,resto,car,dive}/` — 31 foto yang dipasangkan ke kartu direktori berdasarkan nama entri
 - `IMAGE_CREDITS.csv` — pencipta, lisensi, sumber, dan keterangan perubahan tiap foto
+- `LISTING_PHOTO_SOURCES.csv` — rujukan hasil pencarian gambar untuk tiap foto kartu direktori
 - `manus-routes.json` — manifest rute halaman tunggal
 
-Foto berasal dari Wikimedia Commons dengan sumber dan lisensi yang dicantumkan di situs serta di `IMAGE_CREDITS.csv`. Foto kategori makanan, penginapan, kapal, dan satwa hanya ilustrasi umum—bukan foto khusus setiap usaha yang muncul dalam direktori. Informasi usaha dan ide perjalanan bersifat informasional; konfirmasikan aturan taman, rute, harga, jadwal, kondisi keselamatan, jam buka, dan ketersediaan kepada pihak setempat sebelum bepergian.
+Foto destinasi dan kategori berasal dari Wikimedia Commons dengan sumber dan lisensi yang dicantumkan di situs serta di `IMAGE_CREDITS.csv`. Foto pada 31 kartu direktori dipasangkan berdasarkan nama entri dari hasil pencarian gambar publik; rujukan pencariannya dicatat di `LISTING_PHOTO_SOURCES.csv`, tetapi lisensi pemakaian ulang tiap gambar belum diverifikasi. Periksa sumber asli dan minta izin bila diperlukan sebelum menerbitkan ulang, terutama untuk penggunaan komersial. Informasi usaha dan ide perjalanan bersifat informasional; konfirmasikan aturan taman, rute, harga, jadwal, kondisi keselamatan, jam buka, dan ketersediaan kepada pihak setempat sebelum bepergian.

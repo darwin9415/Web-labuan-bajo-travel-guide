@@ -145,12 +145,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .search-field input::placeholder { color: #818c85; }
 .result-line { min-height: 34px; margin: 14px 0 7px; color: var(--muted); font-size: 10px; }
 .listing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.listing-card { min-height: 218px; display: flex; flex-direction: column; padding: 20px 20px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
+.listing-card { min-height: 340px; display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
 .listing-card:hover { background: #f0eee7; }
+.listing-photo-wrap { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #d1d6cb; }
+.listing-photo { width: 100%; height: 100%; object-fit: cover; }
+.listing-photo-source { position: absolute; right: 9px; bottom: 8px; padding: 4px 7px; color: white; background: rgba(13,34,29,.72); font-size: 8px; text-decoration: none; }
+.listing-photo-source:hover { background: rgba(13,34,29,.92); }
+.listing-card-content { min-height: 190px; display: flex; flex: 1; flex-direction: column; padding: 16px 18px 17px; }
 .listing-card-top { display: flex; justify-content: space-between; align-items: center; }
 .listing-type { color: var(--coral); font-size: 8px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 .listing-mark { color: #a9b0a8; font-size: 14px; }
-.listing-card h3 { max-width: 320px; margin: 16px 0 3px; color: var(--pine); font-size: 24px; line-height: 1.08; letter-spacing: -.035em; }
+.listing-card h3 { max-width: 320px; margin: 12px 0 3px; color: var(--pine); font-size: 24px; line-height: 1.08; letter-spacing: -.035em; }
 .listing-area { margin-bottom: 8px; color: #818b84; font-size: 9px; }
 .listing-desc { max-width: 330px; margin-bottom: 16px; color: #5e6d64; font-size: 11px; line-height: 1.65; }
 .listing-map { margin-top: auto; align-self: start; font-size: 8px; }
