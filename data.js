@@ -1,60 +1,72 @@
-// DATA terpisah dari tampilan. Nanti mudah diganti dengan Supabase/Firebase.
-// Nomor WhatsApp penerima booking (format internasional tanpa + atau spasi)
-const CONFIG = {wa:"6285337591753"};
-const COMMONS = f => "https://commons.wikimedia.org/wiki/Special:FilePath/"+f+"?width=900";
-const T = (en, id) => ({ en, id });
-const UI = {
- en:{home:"Home",explore:"Explore",hotels:"Hotels",restaurants:"Restaurants",transport:"Transportation",services:"Local Services",about:"About Us",login:"Login",
- heroTitle:"Discover the Beauty of Labuan Bajo",heroSub:"Your complete guide to explore, experience, and enjoy Labuan Bajo.",
- searchPh:"Search a business, e.g. boat, hotel, guide",allCat:"All categories",exploreNow:"Explore Now",search:"Search",
- popular:"Popular Destinations",popularSub:"Places travelers visit most around Labuan Bajo.",findSvc:"Find Local Services",findSvcSub:"Pick a category to filter businesses below.",
- featured:"Featured Local Businesses",featuredSub:"Sample listings. All data is DEMO.",from:"From",viewDetails:"View Details",whatsapp:"WhatsApp",
- noResult:"No business matches your search. Try another keyword or category.",reset:"Reset filter",info:"Travel Information",infoSub:"Short guides to plan your trip.",
- read:"Read",close:"Close",demo:"DEMO",footAbout:"Your guide to explore Labuan Bajo.",contact:"Contact",privacy:"Privacy Policy",terms:"Terms and Conditions",social:"Social Media",register:"Register Your Business",
- soon:"This feature is built in a later stage (DEMO prototype).",noWa:"WhatsApp number is not set (DEMO data).",results:"results",bookNow:"Book via WhatsApp",fName:"Your name",fDate:"Service date",fPeople:"Number of people",fNotes:"Notes (optional)",fSend:"Send request to WhatsApp",fNote:"This opens WhatsApp with your request. It is not confirmed until the provider replies.",fRef:"Ref",fHi:"Hello, I would like to request a booking",fPhoto:"Photo",},
- id:{home:"Beranda",explore:"Jelajahi",hotels:"Hotel",restaurants:"Restoran",transport:"Transportasi",services:"Layanan Lokal",about:"Tentang Kami",login:"Masuk",
- heroTitle:"Temukan Keindahan Labuan Bajo",heroSub:"Panduan lengkap untuk menjelajah, merasakan, dan menikmati Labuan Bajo.",
- searchPh:"Cari bisnis, mis. kapal, hotel, pemandu",allCat:"Semua kategori",exploreNow:"Mulai Jelajahi",search:"Cari",
- popular:"Destinasi Populer",popularSub:"Tempat yang paling sering dikunjungi di sekitar Labuan Bajo.",findSvc:"Cari Layanan Lokal",findSvcSub:"Pilih kategori untuk memfilter bisnis di bawah.",
- featured:"Bisnis Lokal Unggulan",featuredSub:"Contoh listing. Semua data adalah DEMO.",from:"Mulai",viewDetails:"Lihat Detail",whatsapp:"WhatsApp",
- noResult:"Tidak ada bisnis yang cocok. Coba kata kunci atau kategori lain.",reset:"Reset filter",info:"Informasi Wisata",infoSub:"Panduan singkat untuk merencanakan perjalanan.",
- read:"Baca",close:"Tutup",demo:"DEMO",footAbout:"Panduan Anda menjelajah Labuan Bajo.",contact:"Kontak",privacy:"Kebijakan Privasi",terms:"Syarat dan Ketentuan",social:"Media Sosial",register:"Daftarkan Bisnis Anda",
- soon:"Fitur ini dibuat di tahap berikutnya (prototipe DEMO).",noWa:"Nomor WhatsApp belum diisi (data DEMO).",results:"hasil",bookNow:"Pesan via WhatsApp",fName:"Nama Anda",fDate:"Tanggal layanan",fPeople:"Jumlah orang",fNotes:"Catatan (opsional)",fSend:"Kirim permintaan ke WhatsApp",fNote:"Ini membuka WhatsApp berisi permintaan Anda. Belum terkonfirmasi sampai penyedia membalas.",fRef:"Ref",fHi:"Halo, saya ingin mengajukan pemesanan",fPhoto:"Foto",}
+window.BAJO_DATA = {
+  destinations: [
+    { name: "Padar Island", region: "Komodo National Park", tag: "The view", image: "assets/images/padar.jpg", alt: "Padar Island's ridgelines divide three crescent bays", description: "A steep, short climb reveals the park’s famous sweep of bays. Go early, carry water and take the steps slowly.", photoCredit: "YUS JULIADI", photoSource: "https://commons.wikimedia.org/wiki/File:Pulau_Padar_1.jpg" },
+    { name: "Komodo Island", region: "Komodo National Park", tag: "Wild country", image: "assets/images/komodo-dragon.jpg", alt: "A wild Komodo dragon moving along the shore in its natural habitat", description: "Dry savanna and woodland, home to the world’s largest living lizard. Visit with a park ranger and keep wildlife at a respectful distance.", photoCredit: "Adhi Rachdian", photoSource: "https://commons.wikimedia.org/wiki/File:Komodo_dragon_at_Komodo_National_Park.jpg" },
+    { name: "Pink Beach", region: "Komodo National Park", tag: "Underwater", image: "assets/images/pink-beach.jpg", alt: "The rose-tinted shoreline and clear water of Pink Beach on Padar Island", description: "A blush-coloured shoreline and reef close to shore. Snorkel carefully: coral is living habitat, not a souvenir.", photoCredit: "Jakub Hałun", photoSource: "https://commons.wikimedia.org/wiki/File:Pink_Beach,_Padar_Island,_Komodo_National_Park,_Indonesia,_20250822_1108_2683.jpg" },
+    { name: "Kelor Island", region: "Near Labuan Bajo", tag: "A quick escape", image: "assets/images/kelor.jpg", alt: "View across the islands and sea from the hill on Kelor Island", description: "A close-to-town island with a short but exposed hill path, a quiet beach and wide Flores Sea views.", photoCredit: "Jakub Hałun", photoSource: "https://commons.wikimedia.org/wiki/File:View_from_Kelor_Island,_Komodo_National_Park,_Indonesia,_20250825_1654_3265.jpg" },
+    { name: "Batu Cermin Cave", region: "Labuan Bajo", tag: "Inland Flores", image: "assets/images/mirror-stone-cave.jpg", alt: "Limestone walls and a shaft of daylight inside Mirror Stone Cave", description: "A limestone cave just beyond town, where daylight can catch the rock like a mirror. Ask locally about current visiting arrangements.", photoCredit: "Jakub Hałun", photoSource: "https://commons.wikimedia.org/wiki/File:Mirror_Stone_Cave,_Flores,_Indonesia,_20250827_0933_3883.jpg" },
+    { name: "Wae Rebo", region: "Manggarai highlands", tag: "Highland culture", image: "assets/images/wae-rebo.jpg", alt: "Traditional cone-shaped Mbaru Niang houses in the mountain village of Wae Rebo", description: "A remote mountain village known for its Mbaru Niang houses. The journey is part of the visit; go with local guidance and respect community protocols.", photoCredit: "Jakub Hałun", photoSource: "https://commons.wikimedia.org/wiki/File:Wae_Rebo_village,_Flores_Island,_Indonesia,_20250824_0628_2985.jpg" },
+    { name: "Sylvia Hill", region: "Waecicu, Labuan Bajo", tag: "Golden hour", image: "assets/images/labuan-bajo-sunset.jpg", alt: "Boats and islands along Labuan Bajo's harbour at sunset", description: "A short climb above town for the changing light over the bay. Arrive before sunset, bring water and leave enough time for the way down.", photoCredit: "Jakub Hałun", photoSource: "https://commons.wikimedia.org/wiki/File:Labuan_Bajo_Harbor,_Flores,_Indonesia,_at_sunset,_20250827_1743_3920.jpg" }
+  ],
+  trips: [
+    { number: "01", duration: "One day", title: "A day out on the water", mood: "For a first look", description: "Pair an early island viewpoint with time on a beach and an unhurried return to harbour.", stops: ["Padar viewpoint", "Pink Beach", "A ranger-led island walk"], note: "Ask whether the boat can fit the route safely into one day." },
+    { number: "02", duration: "Two–three days", title: "Leave room between islands", mood: "For the slow traveller", description: "Spend longer on the water, leave space for changing conditions, and choose a night aboard or a return to town.", stops: ["Komodo or Rinca", "A snorkelling stop", "A quiet evening in town"], note: "Routes and overnight rules vary by vessel and park guidance." },
+    { number: "03", duration: "Four days or more", title: "Go below the surface", mood: "For divers", description: "Build a longer trip around dive days, surface intervals and rest—not just the list of sites.", stops: ["Batu Bolong area", "Manta Point area", "A weather-flex day"], note: "Currents can be strong. Choose an operator and sites to match your experience." }
+  ],
+  categories: [
+    { id: "all", label: "Everything" },
+    { id: "hotel", label: "Stays" },
+    { id: "restaurant", label: "Food & drink" },
+    { id: "transport", label: "Getting around" },
+    { id: "diving", label: "Diving & sailing" }
+  ],
+  listings: [
+    { name: "Plataran Komodo Resort & Spa", category: "hotel", area: "Waecicu Beach", description: "Island-style resort in a quiet cove with villas and beach access." },
+    { name: "AYANA Komodo Waecicu Beach", category: "hotel", area: "Waecicu Beach", description: "A large beachfront resort with restaurants, pools and spa facilities." },
+    { name: "Meruorah Komodo Labuan Bajo", category: "hotel", area: "Marina, Jl. Soekarno Hatta", description: "Harbourside stay close to the port, with a rooftop bar and spa." },
+    { name: "Sudamala Resort, Komodo", category: "hotel", area: "Labuan Bajo", description: "Boutique resort with pool, beach bar and diving on site." },
+    { name: "Loccal Collection Hotel Komodo", category: "hotel", area: "Labuan Bajo", description: "A central hotel known for its hillside setting and cave-like design." },
+    { name: "Katamaran Hotel & Resort Komodo", category: "hotel", area: "Labuan Bajo", description: "Beachfront resort with indoor and outdoor swimming pools." },
+    { name: "BajoSylvia Hotel & Resort Komodo", category: "hotel", area: "Near the airport", description: "A coastal base near the airport with a restaurant and access to the water." },
+    { name: "69 Resort & Beach Club", category: "hotel", area: "Labuan Bajo", description: "A resort and beach-club option with a pool and sun terrace." },
+    { name: "Baccalá", category: "restaurant", area: "Labuan Bajo", description: "Italian cooking with an Asian turn, including pasta and pizza." },
+    { name: "Happy Banana Komodo", category: "restaurant", area: "Labuan Bajo", description: "Japanese-inspired dishes, sushi, ramen and a coffee bar." },
+    { name: "Copper Bonnet Bistro & Bar", category: "restaurant", area: "Jl. Soekarno Hatta", description: "An international bistro with Mediterranean and European influences." },
+    { name: "La Cucina", category: "restaurant", area: "Labuan Bajo", description: "Italian favourites, with pizza and fresh pasta on the menu." },
+    { name: "Artomoro Restaurant & Grill", category: "restaurant", area: "Jl. Soekarno Hatta", description: "Indonesian dishes and seafood with Flores-style sambal." },
+    { name: "Made in Italy Ristorante Italiano", category: "restaurant", area: "Jl. Soekarno Hatta", description: "A specialist Italian kitchen serving pizza and pasta." },
+    { name: "Green Cherry · Eco Tree Otel", category: "restaurant", area: "Jl. Soekarno Hatta", description: "Asian and Mediterranean dishes, with vegetarian choices noted." },
+    { name: "UNIQUE Rooftop Bar", category: "restaurant", area: "Labuan Bajo", description: "A rooftop place for a meal and an elevated harbour view." },
+    { name: "Seafood Night Market", category: "restaurant", area: "Waterfront, Labuan Bajo", description: "Waterfront stalls where the evening meal is chosen from the day’s catch." },
+    { name: "Garuda Padang", category: "restaurant", area: "Southern Jl. Soekarno Hatta", description: "A casual Padang-style rice-and-dishes stop for a local meal." },
+    { name: "Komodo International Airport (LBJ)", category: "transport", area: "About 2 km from town", description: "The main air gateway to Labuan Bajo. Recheck routes and flight times before departure." },
+    { name: "Airport taxi", category: "transport", area: "Outside arrivals", description: "Taxis are available at the airport. Confirm the destination and fare before setting off." },
+    { name: "Blue Bird Taxi", category: "transport", area: "Airport and town", description: "Metered taxi service; ask locally about availability in your area." },
+    { name: "Private airport transfer", category: "transport", area: "Komodo Airport", description: "Pre-arranged transfers can be useful for late arrivals or out-of-town stays." },
+    { name: "Ojek & ride-hailing", category: "transport", area: "Town and nearby areas", description: "Motorbike taxis are common; app coverage can be uneven beyond central areas." },
+    { name: "Port & ferries", category: "transport", area: "Labuan Bajo Port", description: "The harbour is the departure point for island trips and regional boat connections." },
+    { name: "Wicked Diving", category: "diving", area: "Labuan Bajo", description: "Local dive operator offering trips within the Komodo region." },
+    { name: "Blue Marlin Dive", category: "diving", area: "Labuan Bajo", description: "A local dive centre with recreational diving and courses." },
+    { name: "Uber Scuba", category: "diving", area: "Labuan Bajo", description: "Dive trips, equipment hire and group options in the Komodo area." },
+    { name: "Dragon Dive Komodo", category: "diving", area: "Labuan Bajo", description: "Dive centre and stay option; check its current programme directly." },
+    { name: "Twin Island Dive Komodo", category: "diving", area: "Labuan Bajo", description: "A dive operator listed for Komodo National Park trips." },
+    { name: "Somer Dive Center Komodo", category: "diving", area: "Near the marina", description: "A local dive centre within the central harbour area." },
+    { name: "Komodo liveaboards", category: "diving", area: "Departs Labuan Bajo", description: "Multi-day boat trips can include dive sites farther from town; compare vessel, guide and safety details." }
+  ],
+  practical: [
+    { title: "Getting here", eyebrow: "Arrival", text: "Komodo International Airport (LBJ) sits just outside town. Flight routes and seasonal schedules change; confirm the current timetable and arrange your onward transfer before travelling." },
+    { title: "Getting around", eyebrow: "On the ground", text: "The waterfront and town centre are compact, but heat, slopes and uneven pavements affect walking times. Agree taxi fares before a ride; app coverage varies by neighbourhood." },
+    { title: "Events & local life", eyebrow: "Check the calendar", text: "The Labuan Bajo Maritime Festival, Flores Marathon and community boat events may appear on local calendars. Dates and programmes vary by year—check with organisers before building a trip around them." },
+    { title: "Diving & wildlife", eyebrow: "Go with care", text: "Currents around sites such as Batu Bolong and Manta Point can be powerful. Use a reputable operator, follow ranger direction around Komodo dragons, never feed wildlife and leave coral untouched." },
+    { title: "Culture & community", eyebrow: "Travel thoughtfully", text: "Wae Rebo is a living community, not a set. Follow local visitor protocols, ask before photographing people or private spaces, and choose locally guided visits where possible." }
+  ],
+  photoCredits: [
+    { image: "assets/images/padar.jpg", title: "Pulau Padar 1.jpg", author: "YUS JULIADI", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pulau_Padar_1.jpg" },
+    { image: "assets/images/komodo-dragon.jpg", title: "Komodo dragon at Komodo National Park.jpg", author: "Adhi Rachdian", license: "CC BY 2.0", source: "https://commons.wikimedia.org/wiki/File:Komodo_dragon_at_Komodo_National_Park.jpg" },
+    { image: "assets/images/pink-beach.jpg", title: "Pink Beach, Padar Island, Komodo National Park, Indonesia (2025)", author: "Jakub Hałun", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Pink_Beach,_Padar_Island,_Komodo_National_Park,_Indonesia,_20250822_1108_2683.jpg" },
+    { image: "assets/images/kelor.jpg", title: "View from Kelor Island, Komodo National Park (2025)", author: "Jakub Hałun", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:View_from_Kelor_Island,_Komodo_National_Park,_Indonesia,_20250825_1654_3265.jpg" },
+    { image: "assets/images/mirror-stone-cave.jpg", title: "Mirror Stone Cave, Flores, Indonesia (2025)", author: "Jakub Hałun", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Mirror_Stone_Cave,_Flores,_Indonesia,_20250827_0933_3883.jpg" },
+    { image: "assets/images/wae-rebo.jpg", title: "Wae Rebo village, Flores Island, Indonesia (2025)", author: "Jakub Hałun", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Wae_Rebo_village,_Flores_Island,_Indonesia,_20250824_0628_2985.jpg" },
+    { image: "assets/images/labuan-bajo-sunset.jpg", title: "Labuan Bajo Harbor, Flores, Indonesia, at sunset (2025)", author: "Jakub Hałun", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Labuan_Bajo_Harbor,_Flores,_Indonesia,_at_sunset,_20250827_1743_3920.jpg" }
+  ]
 };
-const CATEGORIES = [
- {id:"hotel",icon:"🏨",name:T("Hotels & Accommodation","Hotel & Penginapan")},
- {id:"resto",icon:"🍽️",name:T("Restaurants & Cafes","Restoran & Kafe")},
- {id:"car",icon:"🚗",name:T("Car Rental","Sewa Mobil")},
- {id:"moto",icon:"🛵",name:T("Motorcycle Rental","Sewa Motor")},
- {id:"airport",icon:"🚐",name:T("Airport Transfer","Antar-Jemput Bandara")},
- {id:"laundry",icon:"🧺",name:T("Laundry Service","Laundry")},
- {id:"tour",icon:"🧭",name:T("Tour Operators","Operator Tur")},
- {id:"boat",icon:"⛵",name:T("Boat Charter","Sewa Kapal")},
- {id:"photo",icon:"📷",name:T("Photography","Fotografi")},
- {id:"guide",icon:"🎒",name:T("Tour Guides","Pemandu Wisata")}
-];
-const DESTINATIONS = [
- {id:"padar",icon:"⛰️",c:["#0b3d5c","#16a5b0"],name:"Pulau Padar",loc:T("Komodo National Park","Taman Nasional Komodo"),desc:T("Famous three-bay viewpoint reached by a short hillside trek.","Titik pandang tiga teluk yang terkenal, dicapai dengan trekking singkat.")},
- {id:"komodo",icon:"🦎",c:["#17445f","#7fb89a"],name:"Pulau Komodo",loc:T("Komodo National Park","Taman Nasional Komodo"),desc:T("Home of the Komodo dragon. Visit with a licensed ranger.","Rumah komodo. Kunjungi bersama ranger resmi.")},
- {id:"pink",icon:"🏖️",c:["#c2557a","#f1b6c6"],name:"Pink Beach",loc:T("Komodo National Park","Taman Nasional Komodo"),desc:T("Pink-tinted sand and clear water for snorkeling.","Pasir berwarna merah muda dan air jernih untuk snorkeling.")},
- {id:"kelor",icon:"🏝️",c:["#0e7c86","#8fe0d4"],name:"Pulau Kelor",loc:T("Near Labuan Bajo","Dekat Labuan Bajo"),desc:T("Small island with a quick hike and sunrise views.","Pulau kecil dengan pendakian singkat dan pemandangan matahari terbit.")},
- {id:"batu",icon:"🕳️",c:["#4a3f35","#c9a66b"],name:"Goa Batu Cermin",loc:T("Labuan Bajo town","Kota Labuan Bajo"),desc:T("Limestone cave where light reflects off the walls.","Gua batu kapur tempat cahaya memantul di dinding.")},
- {id:"sylvia",icon:"🌅",c:["#d9822b","#f4d59a"],name:"Bukit Sylvia",loc:T("Labuan Bajo town","Kota Labuan Bajo"),desc:T("Easy hilltop spot for sunset over the harbor.","Bukit mudah dijangkau untuk melihat matahari terbenam di atas pelabuhan.")},
- {id:"waerebo",icon:"🛖",c:["#2f5d3a","#a8c686"],name:"Wae Rebo",loc:T("Manggarai highlands","Dataran tinggi Manggarai"),desc:T("Traditional Mbaru Niang village in the mountains.","Desa adat Mbaru Niang di pegunungan.")}
-];
-const BUSINESSES = [
- {id:1,cat:"boat",icon:"⛵",c:["#0b3d5c","#16a5b0"],name:"Contoh Kapal Phinisi (DEMO)",loc:"Labuan Bajo Harbor",price:1500000,rating:4.8,wa:"",desc:T("Sample phinisi charter listing. Not a real business.","Contoh listing sewa kapal phinisi. Bukan bisnis nyata.")},
- {id:2,cat:"hotel",icon:"🏨",c:["#1c6f8a","#9ad8e0"],name:"Contoh Hotel Tepi Pantai (DEMO)",loc:"Waecicu",price:650000,rating:4.5,wa:"",desc:T("Sample beachfront hotel listing.","Contoh listing hotel tepi pantai.")},
- {id:3,cat:"resto",icon:"🍽️",c:["#d9822b","#f4d59a"],name:"Contoh Kafe Seafood (DEMO)",loc:"Kampung Ujung",price:75000,rating:4.6,wa:"",desc:T("Sample seafood cafe listing.","Contoh listing kafe seafood.")},
- {id:4,cat:"moto",icon:"🛵",c:["#34495e","#8fb5c9"],name:"Contoh Sewa Motor (DEMO)",loc:"Labuan Bajo Town",price:100000,rating:4.3,wa:"",desc:T("Sample scooter rental per day.","Contoh sewa motor per hari.")},
- {id:5,cat:"guide",icon:"🎒",c:["#2f5d3a","#a8c686"],name:"Contoh Pemandu Wae Rebo (DEMO)",loc:"Denge",price:350000,rating:4.9,wa:"",desc:T("Sample local guide listing.","Contoh listing pemandu lokal.")},
- {id:6,cat:"airport",icon:"🚐",c:["#17445f","#7fb89a"],name:"Contoh Antar Bandara (DEMO)",loc:"Komodo Airport",price:120000,rating:4.4,wa:"",desc:T("Sample airport transfer listing.","Contoh layanan antar-jemput bandara.")}
-];
-const ARTICLES = [
- {id:"time",icon:"☀️",title:T("Best Time to Visit Labuan Bajo","Waktu Terbaik ke Labuan Bajo"),body:T("The dry season, roughly April to December, usually brings calmer seas and clearer skies. Check current conditions before booking boats.","Musim kemarau, kira-kira April sampai Desember, biasanya membawa laut lebih tenang dan langit lebih cerah. Cek kondisi terbaru sebelum memesan kapal.")},
- {id:"get",icon:"✈️",title:T("How to Get to Labuan Bajo","Cara ke Labuan Bajo"),body:T("Most visitors fly into Komodo Airport (LBJ), with connections from Bali and Jakarta. Ferries and overland routes from Flores also exist.","Kebanyakan wisatawan terbang ke Bandara Komodo (LBJ), dengan koneksi dari Bali dan Jakarta. Ada juga kapal dan jalur darat dari Flores.")},
- {id:"budget",icon:"💰",title:T("Travel Budget Guide","Panduan Anggaran Perjalanan"),body:T("Costs vary by season and travel style. Compare quotes from several providers and ask what is included, such as park fees.","Biaya berbeda menurut musim dan gaya perjalanan. Bandingkan penawaran beberapa penyedia dan tanyakan apa yang termasuk, misalnya tiket taman nasional.")},
- {id:"todo",icon:"🤿",title:T("Things to Do in Labuan Bajo","Hal yang Bisa Dilakukan di Labuan Bajo"),body:T("Island hopping, snorkeling, diving, sunset hikes, and village visits are popular choices.","Island hopping, snorkeling, menyelam, mendaki saat senja, dan kunjungan desa adalah pilihan populer.")},
- {id:"culture",icon:"🎭",title:T("Local Culture and Traditions","Budaya dan Tradisi Lokal"),body:T("Manggarai and Bajo communities have rich traditions. Ask before photographing people and dress modestly in villages.","Masyarakat Manggarai dan Bajo punya tradisi yang kaya. Minta izin sebelum memotret orang dan berpakaian sopan di desa.")},
- {id:"safety",icon:"🛟",title:T("Travel Safety Tips","Tips Keselamatan Wisata"),body:T("Use licensed operators, wear life jackets on boats, and follow ranger instructions near wildlife.","Gunakan operator berizin, pakai pelampung di kapal, dan ikuti arahan ranger di dekat satwa liar.")}
-];

@@ -1,33 +1,28 @@
-# Bajo Guide — Labuan Bajo Travel Guide (Premium Rebuild)
+# The Bajo Field Guide
 
-Situs panduan perjalanan premium untuk Labuan Bajo & Taman Nasional Komodo.
-Statis, tanpa framework, tanpa build step. Siap deploy ke GitHub Pages / Netlify / Cloudflare Pages.
+A responsive, one-page travel guide to Labuan Bajo, Komodo National Park and Flores. Built as static HTML, CSS and JavaScript with no build step, third-party runtime service or external image dependency.
 
-## Struktur
-```
-index.html        — Halaman utama (Bahasa Indonesia, default)
-en|de|es|fr|it|pt|ms|ru|zh|ar.html — Versi bahasa lain (ar = RTL)
-assets/img/       — Gambar teroptimasi (jpg/webp), dipisah dari HTML
-robots.txt        — Instruksi crawler
-sitemap.xml       — Peta situs
-IMAGE_CREDITS.csv — Atribusi lisensi gambar
-README.md         — Dokumen ini
+## Open locally
+
+Extract the ZIP and open `index.html` in a modern browser. For the best local experience, serve this folder with a static HTTP server, for example:
+
+```sh
+python3 -m http.server 8000
 ```
 
-## Deploy ke GitHub Pages
-1. Push isi folder ini ke branch `main` repo `Web-labuan-bajo-travel-guide` (atau repo baru).
-2. Settings → Pages → Source: `main` / root.
-3. Selesai — situs live dalam ±1 menit.
+Then visit `http://localhost:8000`.
 
-## Perbaikan utama vs versi lama
-- `index.html` 5,65 MB → **70 KB** (47 gambar base64 diekstrak ke `assets/img/`, lazy-loaded).
-- Total transfer halaman utama turun ±98% pada first load.
-- `<html lang>` benar di semua 11 halaman; `dir="rtl"` untuk Arab.
-- `hreflang` + `canonical` + Open Graph/Twitter card lengkap.
-- Aset gambar fisik → dapat di-cache oleh browser & terindeks Google Images.
-- Semua referensi aset tervalidasi (0 missing).
+## Publish
 
-## Pengembangan lanjutan
-- Tambah terjemahan sungguhan per bahasa (saat ini konten fallback ke EN/ID di halaman non-id/en).
-- Ganti nomor WhatsApp (`WA` di dalam `<script>` index.html) bila berubah.
-- Font Google (Fraunces + Plus Jakarta Sans) — pertimbangkan self-host untuk LCP lebih cepat.
+Upload the contents of this folder to a static host such as GitHub Pages, Netlify or Cloudflare Pages. No backend environment variables are required.
+
+## Contents
+
+- `index.html` — semantic page content, navigation and metadata
+- `styles.css` — responsive editorial design and interaction states
+- `data.js` / `app.js` — listings, trip ideas, photo attributions, search and category filters
+- `assets/images/` — locally bundled photographs of real places
+- `IMAGE_CREDITS.csv` — photographer, licence, source and image-resizing notes
+- `manus-routes.json` — single-page Preview route manifest
+
+Photographs are from Wikimedia Commons under the licences listed beside the images and in `IMAGE_CREDITS.csv`. Business information and trip ideas are informational only: verify current routes, opening hours, rules, prices, safety conditions and availability with local authorities or providers before departure. Sample itineraries are not booking offers.
